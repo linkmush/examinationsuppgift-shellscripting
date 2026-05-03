@@ -1,0 +1,2 @@
+﻿# Projektet använder endast Python standardbibliotek.
+# Inga externa paket krävs.

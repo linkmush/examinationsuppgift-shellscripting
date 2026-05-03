@@ -1,0 +1,131 @@
+2026-05-04 00:03:46,476 [INFO] Startar Security Log Analyzer i audit/check mode.
+2026-05-04 00:03:46,476 [INFO] Output skrivs till C:\Projects\Examinationsuppgift-shellscripting\testresult\python_resultat.log
+2026-05-04 00:03:46,477 [INFO] Läste 13 loggrader från C:\Projects\Examinationsuppgift-shellscripting\testdata\sample_security_log.txt
+2026-05-04 00:03:46,478 [WARNING] Analys klar med högriskfynd. Exitkod 2.
+
+Security Log Analyzer - textbaserad rapport
+====================================================
+Analyserad fil: C:\Projects\Examinationsuppgift-shellscripting\testdata\sample_security_log.txt
+Antal loggrader: 13
+Totalt antal fynd: 18
+
+Risköversikt
+----------------------------------------------------
+High:   4
+Medium: 10
+Low:    4
+
+Detaljerade fynd
+----------------------------------------------------
+1. Risk: High
+   Kategori: Brute force pattern
+   Plats: aggregerad analys
+   Observation: 3 misslyckade inloggningar från ip=203.0.113.45
+   Rekommendation: Blockera eller begränsa källan i labb, verifiera kontolåsning och granska tidsmönster.
+
+2. Risk: High
+   Kategori: Malware keyword
+   Plats: rad 8
+   Observation: 2026-04-20T08:18:21Z host=client-07 app=edr event="malware keyword" user=david ip=10.10.8.55 detail="trojan signature in temporary folder"
+   Rekommendation: Isolera berörd resurs i labb, samla bevis och eskalera enligt incidentrutin.
+
+3. Risk: High
+   Kategori: Privilege escalation
+   Plats: rad 5
+   Observation: 2026-04-20T08:14:01Z host=db-01 app=sudo event="privilege escalation" user=bob target=root ip=10.10.5.31 command="/usr/bin/systemctl restart database"
+   Rekommendation: Granska vem som eskalerade rättigheter och jämför med godkänd behörighetsmodell.
+
+4. Risk: High
+   Kategori: Suspicious process
+   Plats: rad 9
+   Observation: 2026-04-20T08:20:05Z host=win-11 app=powershell event="process started" user=eve ip=198.51.100.66 command="powershell.exe -EncodedCommand SQBFAFgA"
+   Rekommendation: Granska processkedja, kommandoargument och användarkontext.
+
+5. Risk: Medium
+   Kategori: Configuration change
+   Plats: rad 6
+   Observation: 2026-04-20T08:15:44Z host=fw-01 app=config event="configuration change" user=netadmin ip=10.10.5.40 detail="firewall disabled for troubleshooting"
+   Rekommendation: Jämför ändringen med godkänd change ticket och säkerställ återställningsplan.
+
+6. Risk: Medium
+   Kategori: Configuration change
+   Plats: rad 10
+   Observation: 2026-04-20T08:22:19Z host=linux-02 app=auditd event="audit policy changed" user=root ip=10.10.5.10 result=success
+   Rekommendation: Jämför ändringen med godkänd change ticket och säkerställ återställningsplan.
+
+7. Risk: Medium
+   Kategori: Failed login
+   Plats: rad 1
+   Observation: 2026-04-20T08:12:04Z host=web-01 app=sshd event="failed login" user=alice ip=203.0.113.45 result=denied
+   Rekommendation: Verifiera konto, källa och eventuell kontolåsningspolicy.
+
+8. Risk: Medium
+   Kategori: Failed login
+   Plats: rad 2
+   Observation: 2026-04-20T08:12:10Z host=web-01 app=sshd event="failed login" user=alice ip=203.0.113.45 result=denied
+   Rekommendation: Verifiera konto, källa och eventuell kontolåsningspolicy.
+
+9. Risk: Medium
+   Kategori: Failed login
+   Plats: rad 3
+   Observation: 2026-04-20T08:12:15Z host=web-01 app=sshd event="failed login" user=admin ip=203.0.113.45 result=denied suspicious_ip=true
+   Rekommendation: Verifiera konto, källa och eventuell kontolåsningspolicy.
+
+10. Risk: Medium
+   Kategori: Suspicious IP
+   Plats: rad 1
+   Observation: 2026-04-20T08:12:04Z host=web-01 app=sshd event="failed login" user=alice ip=203.0.113.45 result=denied
+   Rekommendation: Kontrollera om IP-adressen är förväntad, blockerad eller kopplad till labbindikator.
+
+11. Risk: Medium
+   Kategori: Suspicious IP
+   Plats: rad 2
+   Observation: 2026-04-20T08:12:10Z host=web-01 app=sshd event="failed login" user=alice ip=203.0.113.45 result=denied
+   Rekommendation: Kontrollera om IP-adressen är förväntad, blockerad eller kopplad till labbindikator.
+
+12. Risk: Medium
+   Kategori: Suspicious IP
+   Plats: rad 3
+   Observation: 2026-04-20T08:12:15Z host=web-01 app=sshd event="failed login" user=admin ip=203.0.113.45 result=denied suspicious_ip=true
+   Rekommendation: Kontrollera om IP-adressen är förväntad, blockerad eller kopplad till labbindikator.
+
+13. Risk: Medium
+   Kategori: Suspicious IP
+   Plats: rad 9
+   Observation: 2026-04-20T08:20:05Z host=win-11 app=powershell event="process started" user=eve ip=198.51.100.66 command="powershell.exe -EncodedCommand SQBFAFgA"
+   Rekommendation: Kontrollera om IP-adressen är förväntad, blockerad eller kopplad till labbindikator.
+
+14. Risk: Medium
+   Kategori: Suspicious IP
+   Plats: rad 11
+   Observation: 2026-04-20T08:25:01Z host=web-02 app=nginx event="access denied" user=anonymous ip=198.51.100.66 path="/admin"
+   Rekommendation: Kontrollera om IP-adressen är förväntad, blockerad eller kopplad till labbindikator.
+
+15. Risk: Low
+   Kategori: Access denied
+   Plats: rad 7
+   Observation: 2026-04-20T08:17:12Z host=file-01 app=kernel event="access denied" user=carol ip=10.10.5.32 path="/secure/payroll.xlsx"
+   Rekommendation: Bekräfta att nekad åtkomst är förväntad och inte beror på felaktig behörighet.
+
+16. Risk: Low
+   Kategori: Access denied
+   Plats: rad 11
+   Observation: 2026-04-20T08:25:01Z host=web-02 app=nginx event="access denied" user=anonymous ip=198.51.100.66 path="/admin"
+   Rekommendation: Bekräfta att nekad åtkomst är förväntad och inte beror på felaktig behörighet.
+
+17. Risk: Low
+   Kategori: System event
+   Plats: rad 9
+   Observation: 2026-04-20T08:20:05Z host=win-11 app=powershell event="process started" user=eve ip=198.51.100.66 command="powershell.exe -EncodedCommand SQBFAFgA"
+   Rekommendation: Verifiera att systemhändelsen är planerad eller normal för miljön.
+
+18. Risk: Low
+   Kategori: System event
+   Plats: rad 12
+   Observation: 2026-04-20T08:27:33Z host=app-01 app=systemd event="service stopped" service=payment-worker user=system ip=127.0.0.1
+   Rekommendation: Verifiera att systemhändelsen är planerad eller normal för miljön.
+
+Auditkommentar
+----------------------------------------------------
+Skriptet gör inga ändringar i systemet. Det läser endast testdata,
+klassificerar riskmönster och skriver denna rapport till testresult/.

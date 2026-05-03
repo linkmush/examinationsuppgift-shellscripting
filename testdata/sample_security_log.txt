@@ -1,0 +1,14 @@
+2026-04-20T08:12:04Z host=web-01 app=sshd event="failed login" user=alice ip=203.0.113.45 result=denied
+2026-04-20T08:12:10Z host=web-01 app=sshd event="failed login" user=alice ip=203.0.113.45 result=denied
+2026-04-20T08:12:15Z host=web-01 app=sshd event="failed login" user=admin ip=203.0.113.45 result=denied suspicious_ip=true
+2026-04-20T08:13:40Z host=web-01 app=sshd event="successful login" user=service_backup ip=10.10.5.20 result=allowed
+2026-04-20T08:14:01Z host=db-01 app=sudo event="privilege escalation" user=bob target=root ip=10.10.5.31 command="/usr/bin/systemctl restart database"
+2026-04-20T08:15:44Z host=fw-01 app=config event="configuration change" user=netadmin ip=10.10.5.40 detail="firewall disabled for troubleshooting"
+2026-04-20T08:17:12Z host=file-01 app=kernel event="access denied" user=carol ip=10.10.5.32 path="/secure/payroll.xlsx"
+2026-04-20T08:18:21Z host=client-07 app=edr event="malware keyword" user=david ip=10.10.8.55 detail="trojan signature in temporary folder"
+2026-04-20T08:20:05Z host=win-11 app=powershell event="process started" user=eve ip=198.51.100.66 command="powershell.exe -EncodedCommand SQBFAFgA"
+2026-04-20T08:22:19Z host=linux-02 app=auditd event="audit policy changed" user=root ip=10.10.5.10 result=success
+2026-04-20T08:25:01Z host=web-02 app=nginx event="access denied" user=anonymous ip=198.51.100.66 path="/admin"
+2026-04-20T08:27:33Z host=app-01 app=systemd event="service stopped" service=payment-worker user=system ip=127.0.0.1
+2026-04-20T08:30:00Z host=backup-01 app=backup event="backup completed" user=service_backup ip=10.10.5.20 result=success
+

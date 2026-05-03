@@ -1,0 +1,21 @@
+﻿2026-05-03 23:16:26+0200 [INFO] Startar Linux Security Audit i audit/check mode.
+2026-05-03 23:16:26+0200 [INFO] Projektrot: /c/Projects/Examinationsuppgift-shellscripting
+2026-05-03 23:16:26+0200 [INFO] Loggfil: /c/Projects/Examinationsuppgift-shellscripting/testresult/bash_resultat.log
+2026-05-03 23:16:26+0200 [INFO] Kontrollerar användarregister: /etc/passwd
+2026-05-03 23:16:26+0200 [WARN] /etc/passwd finns inte i denna miljö. Kontrollen markeras som ej tillämplig.
+2026-05-03 23:16:26+0200 [INFO] Kontrollerar lösenordshashar: /etc/shadow
+2026-05-03 23:16:26+0200 [WARN] /etc/shadow finns inte i denna miljö. Kontrollen markeras som ej tillämplig.
+2026-05-03 23:16:26+0200 [INFO] Kontrollerar sudo-konfiguration: /etc/sudoers
+2026-05-03 23:16:26+0200 [WARN] /etc/sudoers finns inte i denna miljö. Kontrollen markeras som ej tillämplig.
+2026-05-03 23:16:26+0200 [INFO] Kontrollerar loggkatalog för generell systemloggning: /var/log
+2026-05-03 23:16:26+0200 [WARN] Loggkatalog saknas eller är inte åtkomlig: /var/log
+2026-05-03 23:16:26+0200 [INFO] Kontrollerar loggkatalog för Linux auditd: /var/log/audit
+2026-05-03 23:16:26+0200 [WARN] Loggkatalog saknas eller är inte åtkomlig: /var/log/audit
+2026-05-03 23:16:26+0200 [INFO] Kontrollerar loggkatalog för systemd journal: /var/log/journal
+2026-05-03 23:16:26+0200 [WARN] Loggkatalog saknas eller är inte åtkomlig: /var/log/journal
+2026-05-03 23:16:26+0200 [INFO] Söker efter world-writable filer i testkatalogen: /c/Projects/Examinationsuppgift-shellscripting/testdata
+2026-05-03 23:16:26+0200 [OK] Inga world-writable filer hittades i testdata.
+2026-05-03 23:16:26+0200 [INFO] Kontrollerar om PATH innehåller tomma element eller aktuell katalog.
+2026-05-03 23:16:26+0200 [OK] PATH innehåller inga uppenbart riskabla tomma element eller '.'
+2026-05-03 23:16:26+0200 [INFO] Sammanfattning: high_findings=0, warnings=6
+2026-05-03 23:16:26+0200 [OK] Audit klar utan högriskfynd. Exitkod 0.

@@ -1,0 +1,30 @@
+﻿
+2026-05-03 23:51:22+02:00 [INFO] Startar Windows Security Audit i audit/check mode.
+2026-05-03 23:51:22+02:00 [INFO] Projektrot: C:\Projects\Examinationsuppgift-shellscripting
+2026-05-03 23:51:22+02:00 [INFO] Loggfil: C:\Projects\Examinationsuppgift-shellscripting\testresult\powershell_resultat.log
+2026-05-03 23:51:22+02:00 [INFO] Startar kontroll: Administratörskontext
+2026-05-03 23:51:22+02:00 [WARN] Skriptet körs utan administratörsrättigheter. Vissa kontroller kan sakna åtkomst men audit fortsätter.
+2026-05-03 23:51:22+02:00 [INFO] Startar kontroll: PowerShell execution policy
+2026-05-03 23:51:22+02:00 [INFO] ExecutionPolicy MachinePolicy: Undefined
+2026-05-03 23:51:22+02:00 [INFO] ExecutionPolicy UserPolicy: Undefined
+2026-05-03 23:51:22+02:00 [INFO] ExecutionPolicy Process: Bypass
+2026-05-03 23:51:22+02:00 [INFO] ExecutionPolicy CurrentUser: Undefined
+2026-05-03 23:51:22+02:00 [INFO] ExecutionPolicy LocalMachine: Undefined
+2026-05-03 23:51:22+02:00 [WARN] Effektiv execution policy är Bypass. Detta kan vara acceptabelt i labb men bör styras i produktion.
+2026-05-03 23:51:22+02:00 [INFO] Startar kontroll: Lokala administratörer
+2026-05-03 23:51:22+02:00 [INFO] Lokal administratörsgrupp: Administrators. Antal medlemmar: 2
+2026-05-03 23:51:22+02:00 [INFO] Administratörsmedlem: DESKTOP-KF7T3NP\Administrator (User)
+2026-05-03 23:51:22+02:00 [INFO] Administratörsmedlem: DESKTOP-KF7T3NP\MSI (User)
+2026-05-03 23:51:22+02:00 [OK] Antalet lokala administratörsmedlemmar är begränsat enligt enkel auditregel.
+2026-05-03 23:51:22+02:00 [INFO] Startar kontroll: Windows Firewall-profiler
+2026-05-03 23:51:23+02:00 [WARN] Kontrollen 'Windows Firewall-profiler' kunde inte slutföras: Access denied 
+2026-05-03 23:51:23+02:00 [INFO] Startar kontroll: Security Event Viewer
+2026-05-03 23:51:23+02:00 [WARN] Kontrollen 'Security Event Viewer' kunde inte slutföras: Could not retrieve information about the Security log. Error: Attempted to perform an unauthorized operation..
+2026-05-03 23:51:23+02:00 [INFO] Startar kontroll: Audit policy
+2026-05-03 23:51:23+02:00 [WARN] Kontrollen 'Audit policy' kunde inte slutföras: Error 0x00000522 occurred:
+2026-05-03 23:51:23+02:00 [INFO] Startar kontroll: Patch-/hotfixstatus
+2026-05-03 23:51:23+02:00 [WARN] Kontrollen 'Patch-/hotfixstatus' kunde inte slutföras: Access denied 
+2026-05-03 23:51:23+02:00 [INFO] Startar kontroll: Microsoft Defender-status
+2026-05-03 23:51:23+02:00 [WARN] Kontrollen 'Microsoft Defender-status' kunde inte slutföras: Access denied 
+2026-05-03 23:51:23+02:00 [INFO] Sammanfattning: high_findings=0, warnings=7
+2026-05-03 23:51:23+02:00 [OK] Audit klar utan högriskfynd. Exitkod 0.
